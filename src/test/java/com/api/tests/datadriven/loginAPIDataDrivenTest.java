@@ -28,7 +28,6 @@ public class loginAPIDataDrivenTest {
 	public void loginAPITest(UserBean userbean) throws IOException {
 
 		// Rest assured code
-
 		// read the property va;lue that is to be going to be passed from terminal
 		System.out.println("-------------->>>>" + System.getProperty("env"));
 
@@ -37,14 +36,11 @@ public class loginAPIDataDrivenTest {
 
 				// Ation will be happen in when
 
-				.when().post("login")
-
-				// Validation will happen in Then
-				.then().statusCode(200).time(lessThan(10000L)).and().body("message", equalTo("Success")).and()
+				.when().post("login").then().statusCode(200).time(lessThan(10000L)).and()
+				.body("message", equalTo("Success")).and()
 				.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-schema/LoginResponseSchema.json"));
 
-		// Rest assured code
-
+		// Rest assured codeLOGIN_ENDPOINTLOGIN_ENDPOINT
 		// read the property va;lue that is to be going to be passed from terminal
 		System.out.println("-------------->>>>" + System.getProperty("env"));
 
@@ -54,10 +50,7 @@ public class loginAPIDataDrivenTest {
 		given().spec(SpecUtils.requestSpec(userCredentials))
 
 				// Ation will be happen in when
-				.when().post("login")
-
-				// Validation will happen in Then
-				.then().spec(SpecUtils.reponseSpec_ok()).time(lessThan(10000L)).and()
+				.when().post("login").then().spec(SpecUtils.reponseSpec_ok()).time(lessThan(10000L)).and()
 				.body("message", equalTo("Success")).and()
 				.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-schema/LoginResponseSchema.json"));
 
