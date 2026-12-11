@@ -11,22 +11,27 @@ import org.testng.annotations.Test;
 
 import com.api.constant.Role;
 import com.api.request.model.UserCredentials;
+import com.api.services.AuthServices;
 import com.api.utils.AuthTokenProvider;
 import com.api.utils.ConfigManager;
 import com.api.utils.SpecUtils;
+import com.dataprovider.api.bean.UserBean;
 
 import io.restassured.http.ContentType;
 import io.restassured.http.Header;
 import io.restassured.module.jsv.JsonSchemaValidator;
+import io.restassured.response.Response;
 
 public class loginAPI {
 
 	  private UserCredentials userCredentials;
+	  private AuthServices authService;
 
 	    @BeforeMethod(description = "create the Payload for the login API")
 	    public void setup() {
 	        // assign to the class field, not a local variable
 	        userCredentials = new UserCredentials("iamfd", "password");
+	        authService=new AuthServices();
 	    }
 
 	@Test(description = "Verify if the login api is worrking for user iamfd", groups = { "api", "regression", "smoke" })
@@ -64,27 +69,27 @@ public class loginAPI {
 		UserCredentials userCredentials=new UserCredentials("iamfd","password");
 		
 	  
-		 
-		//SetUp
-		given()
-		   .spec(SpecUtils.requestSpec(userCredentials))
-         
-          
-          //Ation will be happen in when 
-          .when()
-            .post("login")
-            
+ 		 
+//		//SetUp
+//		given()
+//		   .spec(SpecUtils.requestSpec(userCredentials))
+//         
+//          //Ation will be happen in when 
+//          .when()
+//            .post("login")
            
-            //Validation will happen in Then
-          .then()
-             .spec(SpecUtils.reponseSpec_ok())
-            .time(lessThan(10000L))
-            .and()
-            .body("message",equalTo("Success"))
-		    .and()
-		    .body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-schema/LoginResponseSchema.json"));
-		    
+		Response response = authService.login(userCredentials);
 
+		response
+		    // Validation will happen in Then
+		    .then()
+		        .spec(SpecUtils.reponseSpec_ok())
+		        .time(lessThan(10000L))
+		        .and()
+		        .body("message", equalTo("Success"))
+		        .and()
+		        .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(
+		                "response-schema/LoginResponseSchema.json"));
 	}
 
 }
